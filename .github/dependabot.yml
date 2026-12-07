@@ -20,6 +20,14 @@ updates:
       day: monday
     cooldown:
       default-days: 3
+    # TUnit.Core, the test engine, assertions and mocks ship as one
+    # version-locked family. Bumping a single member causes
+    # MissingMethodException at test runtime, so always update them together.
+    groups:
+      tunit:
+        patterns:
+          - "TUnit*"
+        applies-to: version-updates
 
   - package-ecosystem: "github-actions"
     directory: "/"
